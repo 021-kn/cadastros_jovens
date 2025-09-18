@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Jovens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('cadastrar_jovem') }}">Cadastrar Jovem</a>
+        <a href="{{ url_for('logout') }}">Sair</a>
+    </nav>
+
+    <div class="container">
+        <h1>Lista de Jovens</h1>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="flash">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>Email</th>
+                    <th>Endereço</th>
+                    <th>Data de Nascimento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for jovem in jovens %}
+                <tr>
+                    <td data-label="Nome">{{ jovem[1] }}</td>
+                    <td data-label="Telefone">{{ jovem[2] }}</td>
+                    <td data-label="Email">{{ jovem[3] }}</td>
+                    <td data-label="Endereço">{{ jovem[4] }}</td>
+                    <td data-label="Data de Nascimento">{{ jovem[5] }}</td>
+                    <td data-label="Ações">
+                        <a href="{{ url_for('editar_jovem', id=jovem[0]) }}">Editar</a>
+                        <a href="{{ url_for('excluir_jovem', id=jovem[0]) }}" onclick="return confirm('Deseja realmente excluir?');">Excluir</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('listar_jovens') }}">Listar Jovens</a>
+        <a href="{{ url_for('cadastrar_jovem') }}">Cadastrar Jovem</a>
+        <a href="{{ url_for('logout') }}">Sair</a>
+    </nav>
+
+    <div class="container">
+        <h1>Bem-vindo, {{ nome }}!</h1>
+    </div>
+</body>
+</html>
